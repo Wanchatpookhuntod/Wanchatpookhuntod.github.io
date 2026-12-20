@@ -470,12 +470,19 @@ button { font: inherit; }
 }
 .trk:nth-child(even) { margin-top: 190px; }
 .trk .wrapr { rotate: var(--r); }
-.trk-paper { position: relative; padding: 40px 40px 210px; background: var(--noise), var(--paper); }
-.trk:nth-child(2) .trk-paper { background: var(--noise), var(--yellow); }
-.trk:nth-child(3) .trk-paper { background: var(--noise), var(--pink); }
-.trk:nth-child(4) .trk-paper { background: var(--noise), var(--mint); }
-.trk:nth-child(5) .trk-paper { background: var(--noise), var(--sky); }
-.trk:nth-child(6) .trk-paper { background: var(--noise), var(--orange); }
+.trk-paper {
+    --c: var(--paper);
+    position: relative; padding: 40px 40px 210px;
+    background:
+        linear-gradient(168deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .07)),
+        var(--noise), var(--crumple) var(--cp, 0 0), var(--fib), var(--c);
+}
+.trk:nth-child(2) .trk-paper { --c: var(--yellow); --cp: 240px 160px; }
+.trk:nth-child(3) .trk-paper { --c: var(--pink); --cp: 430px 330px; }
+.trk:nth-child(4) .trk-paper { --c: var(--mint); --cp: 120px 520px; }
+.trk:nth-child(5) .trk-paper { --c: var(--sky); --cp: 560px 80px; }
+.trk:nth-child(6) .trk-paper { --c: var(--orange); --cp: 330px 610px; }
+.trk:nth-child(7) .trk-paper { --cp: 50px 280px; }
 .tnum { font-size: 58px; margin-bottom: 18px; }
 .trk h3 { font-family: var(--head); font-weight: 800; font-size: clamp(28.8px, 2.64vw, 38.4px); line-height: 1.3; }
 .trk .en { font-family: var(--mono); font-size: 15.6px; letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 14px; opacity: .75; }
