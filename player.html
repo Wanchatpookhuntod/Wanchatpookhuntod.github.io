@@ -4,25 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Player - Multimedia TRU</title>
+    <script>document.documentElement.className += ' js';</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Kanit:wght@500;700;800;900&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&family=Sriracha&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="news">
     <header class="site-nav">
-        <a class="brand" href="index.html">
-            <img src="images/logo_multimedia.png" alt="โลโก้สาขาเทคโนโลยีมัลติมีเดีย">
-            <span>MULTIMEDIA TECHNOLOGY</span>
+        <a class="brand" href="index.html" data-torn="trbl" data-amp="3" data-step="8">
+            <img src="images/logo_multimedia_red.png" alt="">
+            <span><b>MULTIMEDIA</b><small>TRU · THEPSATRI</small></span>
+            <span class="visually-hidden">สาขาเทคโนโลยีมัลติมีเดีย กลับหน้าแรก</span>
         </a>
         <nav class="nav-links" aria-label="เมนูหลัก">
             <a href="index.html#about">เกี่ยวกับ</a>
+            <a href="index.html#programs">สายการเรียน</a>
             <a href="index.html#course">หลักสูตร</a>
             <a href="index.html#workings">ผลงาน</a>
             <a href="index.html#contract">ติดต่อเรา</a>
         </nav>
+        <!-- Hamburger Menu Button -->
         <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
+            <span aria-hidden="true">เมนู</span>
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </div>
     </header>
@@ -31,6 +36,7 @@
         <div class="mobile_nav_items">
             <div class="nav_item"><a href="index.html">หน้าแรก</a></div>
             <div class="nav_item"><a href="index.html#about">เกี่ยวกับ</a></div>
+            <div class="nav_item"><a href="index.html#programs">สายการเรียน</a></div>
             <div class="nav_item"><a href="index.html#course">หลักสูตร</a></div>
             <div class="nav_item"><a href="index.html#workings">ผลงาน</a></div>
             <div class="nav_item"><a href="index.html#contract">ติดต่อเรา</a></div>
@@ -44,30 +50,36 @@
         </div>
         <div class="video-player-container" id="video-player-content">
             <!-- Video player and details will be injected here by player.js -->
-            <div id="player-frame" class="player-frame"></div>
-            <div class="video-details">
+            <div class="player-paper">
+                <i class="tape t1" data-torn="lr" data-amp="4" data-step="5" aria-hidden="true"></i>
+                <i class="tape t2 red" data-torn="lr" data-amp="4" data-step="5" aria-hidden="true"></i>
+                <div id="player-frame" class="player-frame"></div>
+            </div>
+            <div class="video-details" data-torn="trbl" data-amp="6">
                 <h1 id="video-title" class="video-title"></h1>
                 <p id="video-description" class="video-description"></p>
             </div>
         </div>
     </div>
 
-    <footer class="website-footer">
-        <div class="footer-container">
+    <div class="sw" style="z-index:3" data-edge="blackp">
+    <footer class="sheet blackp website-footer">
+        <div class="wrap footer-container">
+            <div class="rn" data-ransom="MULTIMEDIA TRU" aria-hidden="true"></div>
             <div class="footer-bottom">
                 <div class="footer-copyright">
                     <p>&copy; 2025 สาขาวิชาเทคโนโลยีมัลติมีเดีย มหาวิทยาลัยราชภัฏเทพสตรี | All rights reserved</p>
                 </div>
                 <div class="footer-social">
-                    <a href="https://www.facebook.com/multimedia.tru" target="_blank" class="social-link">
-                        <span>Facebook</span>
-                    </a>
+                    <a href="https://www.facebook.com/multimedia.tru" target="_blank" rel="noopener" class="social-link"><span>Facebook</span></a>
                 </div>
             </div>
         </div>
     </footer>
+    </div>
 
     <script src="js/player.js"></script>
+    <script src="js/collage.js"></script>
     <script>
         function setMobileMenu(open) {
             const mobileMenu = document.querySelector('.menu_mobile');
