@@ -32,12 +32,12 @@
     </div>
 
     <!-- Hamburger Menu Button -->
-    <div class="hamburger" onclick="toggleMobileMenu()" style="
+    <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu" style="
     right: 3%; top: 8%">
-        <span class="material-symbols-outlined">menu</span>
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     </div>
 
-    <div class="menu_mobile">
+    <div class="menu_mobile" id="mobileMenu">
         <div class="mobile_nav_items">
             <div class="nav_item"><a href="index.html">หน้าแรก</a></div>
             <div class="nav_item"><a href="index.html#about">เกี่ยวกับ</a></div>
@@ -76,20 +76,34 @@
 
     <script src="js/player.js"></script>
     <script>
-        function toggleMobileMenu() {
+        function setMobileMenu(open) {
             const mobileMenu = document.querySelector('.menu_mobile');
             const hamburger = document.querySelector('.hamburger');
-            
-            mobileMenu.classList.toggle('active');
-            hamburger.classList.toggle('active');
+            const icon = hamburger.querySelector('.material-symbols-outlined');
+
+            mobileMenu.classList.toggle('active', open);
+            hamburger.classList.toggle('active', open);
+            icon.textContent = open ? 'close' : 'menu';
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            hamburger.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
         }
+
+        function toggleMobileMenu() {
+            const isOpen = document.querySelector('.menu_mobile').classList.contains('active');
+            setMobileMenu(!isOpen);
+        }
+
+        // Keyboard support for the menu button (Enter / Space)
+        document.querySelector('.hamburger').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMobileMenu();
+            }
+        });
 
         // Close menu when clicking on a link
         document.querySelectorAll('.menu_mobile a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('.menu_mobile').classList.remove('active');
-                document.querySelector('.hamburger').classList.remove('active');
-            });
+            link.addEventListener('click', () => setMobileMenu(false));
         });
     </script>
 </body>

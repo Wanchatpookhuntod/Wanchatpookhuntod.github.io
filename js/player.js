@@ -7,14 +7,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     const videoDescription = document.getElementById('video-description');
 
     try {
-        // ใช้ R2 URL โดยตรง เพื่อความสดใหม่และรวดเร็ว
+        // ดึงจาก R2 เป็นหลัก ถ้าล้มเหลวหรือไม่มีวิดีโอนี้ ให้ใช้สำเนา data/videos.json ในเว็บแทน
         const JSON_URL = 'https://pub-d6490d66d15543b1bdc77b15d2f43a64.r2.dev/data/videos.json?v=' + Date.now();
-        const response = await fetch(JSON_URL);
-        if (!response.ok) {
-            throw new Error('Failed to load videos from R2');
-        }
+        const LOCAL_JSON_URL = 'data/videos.json?v=' + Date.now();
 
-        const videos = await response.json();
+        const fetchVideoList = async (url) => {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            try {
+                const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                const data = await response.json();
+                if (!Array.isArray(data)) {
+                    throw new Error('Invalid data format');
+                }
+                return data;
+            } finally {
+                clearTimeout(timer);
+            }
+        };
+
+        let videos = [];
+        try {
+            videos = await fetchVideoList(JSON_URL);
+        } catch (r2Error) {
+            console.warn('R2 unavailable, using local data/videos.json:', r2Error.message);
+        }
+        if (!videos.some(v => String(v.id) === String(videoId))) {
+            videos = await fetchVideoList(LOCAL_JSON_URL);
+        }
 
         // ค้นหาวิดีโอโดยใช้ ID
         const video = videos.find(v => String(v.id) === String(videoId));

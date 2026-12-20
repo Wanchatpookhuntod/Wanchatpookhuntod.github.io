@@ -24,6 +24,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const R2_BASE_URL = 'https://pub-d6490d66d15543b1bdc77b15d2f43a64.r2.dev/';
     // ใช้เครื่องหมายต่อท้าย ?v= เพื่อป้องกัน Cache
     const JSON_URL = `${R2_BASE_URL}data/videos.json?v=${Date.now()}`;
+    // สำเนาสำรองที่อยู่ในเว็บเอง ใช้เมื่อโหลดจาก R2 ไม่ได้
+    const LOCAL_JSON_URL = `data/videos.json?v=${Date.now()}`;
+    // ที่มาของภาพปก: R2 เป็นหลัก ถ้าใช้ข้อมูลสำรองจะดึงภาพจากโฟลเดอร์ในเว็บแทน
+    let coverBaseUrl = R2_BASE_URL;
+
+    async function fetchVideoList(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = JSON.parse(await response.text());
+            if (!Array.isArray(data)) {
+                throw new Error('รูปแบบข้อมูลไม่ถูกต้อง');
+            }
+            return data;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
 
     function createVideoCard(video, originalIndex) {
         const videoCard = document.createElement('a');
@@ -47,10 +69,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 thumbnailHTML = `
                     <div class="video-thumbnail">
-                        <img src="${R2_BASE_URL}${video.thumbnail}" 
+                        <img src="${coverBaseUrl}${video.thumbnail}" 
                              alt="${video.title}"
                              loading="lazy"
-                             onerror="console.error('❌ Image load failed:', this.src); this.parentElement.innerHTML='${fallbackHtml}';">
+                             onerror="if (!this.dataset.triedLocal) { this.dataset.triedLocal = '1'; this.src = '${video.thumbnail}'; return; } console.error('❌ Image load failed:', this.src); this.parentElement.innerHTML='${fallbackHtml}';">
                         <div class="play-button-overlay">
                             <div class="play-icon">▶</div>
                         </div>
@@ -196,19 +218,20 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             videoGrid.innerHTML = '<p class="no-videos-message">กำลังโหลดข้อมูล...</p>';
 
-            // เปลี่ยนมาดึงตรงจาก Public R2 URL ที่คุณให้ไว้
-            const response = await fetch('https://pub-d6490d66d15543b1bdc77b15d2f43a64.r2.dev/data/videos.json?v=' + Date.now());
-            console.log('🌐 Fetch response status:', response.status, response.statusText);
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+            // ดึงจาก Public R2 เป็นหลัก ถ้าล้มเหลว ช้าเกิน หรือได้รายการว่าง ให้ใช้สำเนาในเว็บแทน
+            try {
+                allVideos = await fetchVideoList(JSON_URL, 8000);
+                if (allVideos.length === 0) {
+                    throw new Error('R2 returned an empty list');
+                }
+                coverBaseUrl = R2_BASE_URL;
+                console.log('🌐 Loaded videos from R2:', allVideos.length);
+            } catch (r2Error) {
+                console.warn('⚠️ R2 unavailable, using local data/videos.json:', r2Error.message);
+                allVideos = await fetchVideoList(LOCAL_JSON_URL, 8000);
+                coverBaseUrl = '';
+                console.log('📁 Loaded videos from local copy:', allVideos.length);
             }
-
-            const text = await response.text();
-            console.log('📄 Response text (first 200 chars):', text.substring(0, 200));
-
-            allVideos = JSON.parse(text);
-            console.log('📹 Loaded videos from JSON:', allVideos.length);
             console.log('🎬 Videos data:', allVideos);
 
             if (allVideos.length === 0) {
