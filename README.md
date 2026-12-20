@@ -84,8 +84,8 @@ MultimediaTRU.github.io/
 ### วิธีที่ 1: ใช้ Wrangler (แนะนำ) ⭐
 
 ```bash
-# เริ่มเซิร์ฟเวอร์จำลองสภาพแวดล้อม Cloudflare
-npm run dev
+# เริ่มเซิร์ฟเวอร์จำลองสภาพแวดล้อม Cloudflare (R2 จำลองในเครื่อง ไม่แตะข้อมูลจริง)
+npm run dev -- --r2 BUCKET --binding ADMIN_PASSWORD=รหัสสำหรับทดสอบ
 
 # เปิดในเบราว์เซอร์
 # http://localhost:8788
@@ -104,7 +104,7 @@ python3 -m http.server 8080
 
 ### วิธีเพิ่มวิดีโอใหม่
 
-1. เปิด **http://localhost:8080/video-generator.html**
+1. เปิด `/video-generator.html` ผ่าน Cloudflare Pages หรือ wrangler แล้วกรอกรหัสผ่านแอดมิน
 2. กรอกข้อมูล:
    - Google Drive URL
    - อัพโหลดรูปปก
@@ -157,6 +157,14 @@ Cloudflare Pages จะตรวจพบการเปลี่ยนแปล
 2. **Build command**: (เว้นว่างไว้)
 3. **Build output directory**: `/`
 4. **Root directory**: `/`
+
+### ตั้งรหัสผ่านแอดมิน (ต้องทำก่อนใช้ video-generator.html)
+
+1. เข้า **Settings** → **Variables and Secrets** ของโปรเจกต์ใน Cloudflare Pages
+2. เพิ่ม **Secret** ชื่อ `ADMIN_PASSWORD` แล้วใส่รหัสยาว ๆ ที่เดายาก
+3. Deploy ใหม่ เพื่อให้ค่ามีผล
+
+ถ้ายังไม่ได้ตั้งค่านี้ API จะปฏิเสธการแก้ไขทั้งหมด ห้ามใส่รหัสผ่านไว้ในโค้ดหรือ commit ขึ้น Git
 
 ---
 

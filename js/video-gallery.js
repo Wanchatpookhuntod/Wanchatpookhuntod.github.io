@@ -21,13 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let visibleItems = 9;
     let allVideos = [];
-    const R2_BASE_URL = 'https://pub-d6490d66d15543b1bdc77b15d2f43a64.r2.dev/';
+    // อ่านผ่าน API ของเว็บเอง (ข้อมูลจาก R2) จึงไม่ติด CORS
+    const JSON_URL = 'api/get-videos';
+    // สำเนาสำรองที่อยู่ในเว็บเอง ใช้เมื่อโหลดจาก API ไม่ได้ เช่น บน GitHub Pages
     // ใช้เครื่องหมายต่อท้าย ?v= เพื่อป้องกัน Cache
-    const JSON_URL = `${R2_BASE_URL}data/videos.json?v=${Date.now()}`;
-    // สำเนาสำรองที่อยู่ในเว็บเอง ใช้เมื่อโหลดจาก R2 ไม่ได้
     const LOCAL_JSON_URL = `data/videos.json?v=${Date.now()}`;
-    // ที่มาของภาพปก: R2 เป็นหลัก ถ้าใช้ข้อมูลสำรองจะดึงภาพจากโฟลเดอร์ในเว็บแทน
-    let coverBaseUrl = R2_BASE_URL;
 
     async function fetchVideoList(url, timeoutMs) {
         const controller = new AbortController();
@@ -69,10 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 thumbnailHTML = `
                     <div class="video-thumbnail">
-                        <img src="${coverBaseUrl}${video.thumbnail}" 
+                        <img src="${video.thumbnail}" 
                              alt="${video.title}"
                              loading="lazy"
-                             onerror="if (!this.dataset.triedLocal) { this.dataset.triedLocal = '1'; this.src = '${video.thumbnail}'; return; } console.error('❌ Image load failed:', this.src); this.parentElement.innerHTML='${fallbackHtml}';">
+                             onerror="console.error('❌ Image load failed:', this.src); this.parentElement.innerHTML='${fallbackHtml}';">
                         <div class="play-button-overlay">
                             <div class="play-icon">▶</div>
                         </div>
@@ -218,18 +216,16 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             videoGrid.innerHTML = '<p class="no-videos-message">กำลังโหลดข้อมูล...</p>';
 
-            // ดึงจาก Public R2 เป็นหลัก ถ้าล้มเหลว ช้าเกิน หรือได้รายการว่าง ให้ใช้สำเนาในเว็บแทน
+            // ดึงจาก API เป็นหลัก ถ้าล้มเหลว ช้าเกิน หรือได้รายการว่าง ให้ใช้สำเนาในเว็บแทน
             try {
                 allVideos = await fetchVideoList(JSON_URL, 8000);
                 if (allVideos.length === 0) {
-                    throw new Error('R2 returned an empty list');
+                    throw new Error('API returned an empty list');
                 }
-                coverBaseUrl = R2_BASE_URL;
-                console.log('🌐 Loaded videos from R2:', allVideos.length);
-            } catch (r2Error) {
-                console.warn('⚠️ R2 unavailable, using local data/videos.json:', r2Error.message);
+                console.log('🌐 Loaded videos from API:', allVideos.length);
+            } catch (apiError) {
+                console.warn('⚠️ API unavailable, using local data/videos.json:', apiError.message);
                 allVideos = await fetchVideoList(LOCAL_JSON_URL, 8000);
-                coverBaseUrl = '';
                 console.log('📁 Loaded videos from local copy:', allVideos.length);
             }
             console.log('🎬 Videos data:', allVideos);

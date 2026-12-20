@@ -13,18 +13,18 @@ export async function onRequestGet(context) {
   }
 
   try {
-    const object = await env.BUCKET.get(`images/cover/${path}`);
+    // params ยังเป็นรูปแบบ %E0%B8... จึงต้องถอดรหัสก่อน ไม่งั้นหาไฟล์ชื่อไทยใน R2 ไม่เจอ
+    const key = `images/cover/${decodeURIComponent(path)}`;
+    const object = env.BUCKET ? await env.BUCKET.get(key) : null;
 
     if (object === null) {
-      // Return 404 if not found in R2
-      // Cloudflare Pages will then try to serve static asset if we pass through?
-      // Actually standard behavior is: if Function returns response, that's it.
-      // If we want to fallback to static asset, we can use context.next() if we were in middleware.
-      // But here we are at a specific route. a 404 here is a 404.
-      // EXCEPT: Static assets are checked BEFORE functions usually? 
-      // Cloudflare: "If a static asset exists... Function will NOT be executed."
-      // So this function Only runs if the static image is MISSING.
-      // So if it's missing in R2 as well, it's a true 404.
+      // Functions ทำงานก่อนไฟล์ static เสมอ จึงต้องส่งต่อไปหาไฟล์ที่มากับเว็บเอง
+      const asset = await env.ASSETS.fetch(context.request);
+      const type = asset.headers.get('Content-Type') || '';
+      // ถ้าไม่มีไฟล์ Pages อาจตอบเป็น index.html แทน จึงต้องเช็กว่าเป็นรูปจริง
+      if (asset.status === 304 || (asset.ok && type.startsWith('image/'))) {
+        return asset;
+      }
       return new Response('Image not found', { status: 404 });
     }
 

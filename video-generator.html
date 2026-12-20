@@ -9,31 +9,41 @@
     <link rel="stylesheet" href="css/video-generator.css">
     <style id="auth-hide">body{display:none !important;}</style>
     <script>
-        // Simple Client-Side Protection
-        (function() {
-            // ตั้งรหัสผ่านที่นี่ (แนะนำให้เปลี่ยน)
-            const ADMIN_PASSWORD = "admin";
-            
-            function checkAuth() {
-                if (sessionStorage.getItem('admin_access') === 'true') {
-                    return true;
+        // เซิร์ฟเวอร์เป็นผู้ตรวจรหัสผ่าน (functions/api/_middleware.js)
+        // หน้านี้แค่ถามรหัส แล้วแนบไปกับทุกคำขอที่แก้ไขข้อมูล
+        (async function() {
+            const domReady = new Promise(resolve => window.addEventListener('DOMContentLoaded', resolve));
+            const saved = sessionStorage.getItem('admin_password');
+            const password = saved || prompt("🔒 Restricted Access\nกรุณากรอกรหัสผ่าน Admin:");
+
+            let error = '';
+            if (password) {
+                try {
+                    const response = await fetch('api/login', {
+                        method: 'POST',
+                        headers: { 'Authorization': 'Bearer ' + encodeURIComponent(password) }
+                    });
+                    if (response.ok) {
+                        sessionStorage.setItem('admin_password', password);
+                        await domReady;
+                        document.getElementById('auth-hide').remove();
+                        return;
+                    }
+                    if (response.status === 401) {
+                        error = 'รหัสผ่านไม่ถูกต้อง';
+                    } else if (response.status === 503) {
+                        error = 'ยังไม่ได้ตั้งค่า ADMIN_PASSWORD ใน Cloudflare Pages';
+                    } else {
+                        error = 'ตรวจรหัสผ่านไม่ได้ (HTTP ' + response.status + ') หน้านี้ต้องเปิดผ่าน Cloudflare Pages หรือ wrangler';
+                    }
+                } catch (e) {
+                    error = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่';
                 }
-                const input = prompt("🔒 Restricted Access\nกรุณากรอกรหัสผ่าน Admin:");
-                if (input === ADMIN_PASSWORD) {
-                    sessionStorage.setItem('admin_access', 'true');
-                    return true;
-                }
-                return false;
             }
 
-            if (!checkAuth()) {
-                window.location.href = "index.html";
-            } else {
-                window.addEventListener('DOMContentLoaded', () => {
-                    const style = document.getElementById('auth-hide');
-                    if(style) style.remove();
-                });
-            }
+            sessionStorage.removeItem('admin_password');
+            if (error) alert('❌ ' + error);
+            window.location.href = "index.html";
         })();
     </script>
 </head>

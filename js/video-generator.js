@@ -5,7 +5,8 @@
 let videos = [];
 let currentThumbnailData = null; // เก็บข้อมูลรูปภาพที่อัพโหลด
 let editingVideoId = null; // เก็บ ID ของวิดีโอที่กำลังแก้ไข
-const R2_BASE_URL = 'https://pub-d6490d66d15543b1bdc77b15d2f43a64.r2.dev/';
+let videosLoaded = false; // true เมื่อโหลดข้อมูลเดิมสำเร็จ หรือผู้ใช้นำเข้า JSON เอง ถ้า false จะบันทึกไม่ได้
+const NOT_LOADED_MESSAGE = 'ยังโหลดข้อมูลเดิมไม่สำเร็จ จึงยังบันทึกไม่ได้';
 
 // Expose functions to global scope for onclick handlers
 window.editVideo = editVideo;
@@ -19,6 +20,7 @@ window.closeModal = closeModal;
 window.copyJSON = copyJSON;
 window.clearAll = clearAll;
 window.updateVideosJSON = updateVideosJSON;
+window.autoLoadVideosJSON = autoLoadVideosJSON;
 
 // Load from data/videos.json on start
 window.addEventListener('DOMContentLoaded', async () => {
@@ -28,44 +30,37 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 async function autoLoadVideosJSON() {
     console.log('📂 Auto-loading videos from API...');
+    videosLoaded = false;
     try {
-        // เปลี่ยนมาดึงตรงจาก Public R2 URL ที่คุณให้ไว้
-        const response = await fetch(`${R2_BASE_URL}data/videos.json?v=${Date.now()}`);
-        console.log('🌐 Fetch response status:', response.status);
-
-        if (response.ok) {
-            const loadedVideos = await response.json();
-            console.log('✅ Loaded', loadedVideos.length, 'videos from data/videos.json');
-            console.log('📋 Video data:', JSON.stringify(loadedVideos, null, 2));
-
-            // ใช้ตรรกะเดียวกับ importJSON() - แทนที่ข้อมูลเดิมทั้งหมด
-            videos = loadedVideos;
-            console.log('📦 videos array now has:', videos.length, 'items');
-
-            saveToStorage();
-            console.log('💾 Saved to localStorage');
-
-            // เรียก render และ update stats
-            console.log('🎨 Calling renderVideoList()...');
-            renderVideoList();
-
-            console.log('📊 Calling updateStats()...');
-            updateStats();
-
-            showNotification(`✅ โหลดข้อมูลอัตโนมัติ: ${videos.length} วิดีโอ`, 'success');
-        } else {
-            console.log('⚠️ Cannot load data/videos.json, using empty array');
-            videos = [];
-            renderVideoList();
-            updateStats();
-            showNotification('ℹ️ ไม่พบไฟล์ videos.json - เริ่มต้นด้วยรายการว่าง', 'info');
+        // อ่านผ่าน API ของเว็บเอง เพื่อให้ได้ข้อมูลชุดเดียวกับที่จะบันทึกทับ และไม่ติด CORS
+        const response = await fetch(`${API_BASE_URL}/get-videos`, { cache: 'no-store' });
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
-    } catch (error) {
-        console.error('❌ Error loading videos.json:', error);
-        videos = [];
+
+        const loadedVideos = await response.json();
+        if (!Array.isArray(loadedVideos)) {
+            throw new Error('Invalid data format');
+        }
+
+        videos = loadedVideos;
+        videosLoaded = true;
+        saveToStorage();
         renderVideoList();
         updateStats();
-        showNotification('ℹ️ ไม่สามารถโหลด videos.json - เริ่มต้นด้วยรายการว่าง', 'info');
+        showNotification(`✅ โหลดข้อมูลอัตโนมัติ: ${videos.length} วิดีโอ`, 'success');
+    } catch (error) {
+        // ห้ามเริ่มจากรายการว่าง เพราะการบันทึกครั้งถัดไปจะทับข้อมูลเดิมทั้งหมด
+        console.error('❌ Error loading videos.json:', error);
+        videosLoaded = false;
+        videos = [];
+        updateStats();
+        document.getElementById('videoList').innerHTML = `
+            <div class="empty-state">
+                <p>❌ โหลดข้อมูลเดิมไม่สำเร็จ จึงปิดการบันทึกไว้เพื่อไม่ให้ทับข้อมูลเดิม</p>
+                <button type="button" onclick="autoLoadVideosJSON()">ลองโหลดใหม่</button>
+            </div>`;
+        showNotification(`❌ ${NOT_LOADED_MESSAGE}`, 'error');
     }
 }
 
@@ -139,14 +134,37 @@ function handleThumbnailUpload(event) {
     reader.readAsDataURL(file);
 }
 
-function addVideo(event) {
+async function addVideo(event) {
     event.preventDefault();
 
+    if (!videosLoaded) {
+        showNotification(`❌ ${NOT_LOADED_MESSAGE}`, 'error');
+        return;
+    }
+
+    // กันการกดซ้ำระหว่างรอเซิร์ฟเวอร์
+    const submitBtn = document.getElementById('submitBtn');
+    if (submitBtn.disabled) return;
+    submitBtn.disabled = true;
+    try {
+        await submitVideo();
+    } finally {
+        submitBtn.disabled = false;
+    }
+}
+
+async function submitVideo() {
     const videoUrl = document.getElementById('videoUrl').value.trim();
     const category = document.getElementById('category').value;
     const title = document.getElementById('title').value.trim();
     const description = document.getElementById('description').value.trim();
     const studentName = document.getElementById('studentName').value.trim();
+
+    // ตรวจรายการซ้ำก่อนอัปโหลดรูป (เฉพาะตอนเพิ่มใหม่)
+    if (!editingVideoId && videos.some(v => v.url === videoUrl)) {
+        showNotification('วิดีโอนี้มีในระบบอยู่แล้ว', 'warning');
+        return;
+    }
 
     // สร้างชื่อไฟล์รูปภาพจาก title + timestamp
     let thumbnailPath = '';
@@ -158,10 +176,10 @@ function addVideo(event) {
         thumbnailFilename = `${safeName}_${timestamp}.${fileExt}`;
         thumbnailPath = `images/cover/${thumbnailFilename}`;
 
-        // ส่งรูปภาพไปยัง API เพื่อบันทึกไฟล์จริง (เพิ่ม await)
-        (async () => {
-            await saveImageToServer(thumbnailFilename, currentThumbnailData.data);
-        })();
+        // ถ้าอัปโหลดรูปไม่สำเร็จ ให้หยุดก่อนแก้รายการ ข้อมูลในฟอร์มยังอยู่ครบ
+        if (!await saveImageToServer(thumbnailFilename, currentThumbnailData.data)) {
+            return;
+        }
     }
 
     // ถ้าเป็นการแก้ไข (มี editingVideoId)
@@ -181,22 +199,9 @@ function addVideo(event) {
                 studentName: studentName
             };
 
-            saveToStorage();
-            saveVideosToServer(); // บันทึก JSON ไปที่ server
-            renderVideoList();
-            updateStats();
-            clearForm();
-
-            showNotification('✅ แก้ไขวิดีโอสำเร็จ!', 'success');
+            await saveAndReport('✅ แก้ไขวิดีโอสำเร็จ!');
             return;
         }
-    }
-
-    // Check duplicate (เฉพาะตอนเพิ่มใหม่)
-    const isDuplicate = videos.some(v => v.url === videoUrl);
-    if (isDuplicate) {
-        showNotification('วิดีโอนี้มีในระบบอยู่แล้ว', 'warning');
-        return;
     }
 
     // Create video object (กรณีเพิ่มใหม่)
@@ -213,13 +218,22 @@ function addVideo(event) {
     };
 
     videos.push(newVideo);
+    await saveAndReport('✅ เพิ่มวิดีโอสำเร็จ!');
+}
+
+// แสดงรายการล่าสุด บันทึกขึ้นเซิร์ฟเวอร์ แล้วแจ้งผลตามจริง
+async function saveAndReport(successMessage) {
     saveToStorage();
-    saveVideosToServer(); // บันทึก JSON ไปที่ server
     renderVideoList();
     updateStats();
     clearForm();
 
-    showNotification('✅ เพิ่มวิดีโอสำเร็จ!', 'success');
+    try {
+        await saveVideosToServer();
+        showNotification(successMessage, 'success');
+    } catch (error) {
+        showNotification(`❌ ยังไม่ได้บันทึกขึ้นเซิร์ฟเวอร์: ${error.message} (กด Update เพื่อลองอีกครั้ง)`, 'error');
+    }
 }
 
 async function deleteVideo(id) {
@@ -355,8 +369,8 @@ function renderVideoList() {
         // แสดง thumbnail ถ้ามี - ใช้ path สัมพัทธ์จาก root
         let thumbnailHtml;
         if (video.thumbnail && video.thumbnail.trim() !== '') {
-            // ใช้ R2_BASE_URL สำหรับรูปภาพ
-            thumbnailHtml = `<img src="${R2_BASE_URL}${video.thumbnail}" alt="${video.title}" class="video-thumbnail" 
+            // ภาพปกส่งผ่าน functions/images/cover (R2 ก่อน แล้วจึงไฟล์ในเว็บ)
+            thumbnailHtml = `<img src="${video.thumbnail}" alt="${video.title}" class="video-thumbnail" 
                 onerror="console.error('❌ Failed to load:', this.src); this.parentElement.innerHTML='<div class=\\'no-thumbnail\\'>🎬</div>';">`;
         } else {
             console.log(`  ⚠️ No thumbnail for: ${video.title}`);
@@ -496,6 +510,7 @@ function importJSON() {
 
                 if (confirm(`นำเข้า ${importedVideos.length} วิดีโอ? ข้อมูลเดิมจะถูกแทนที่`)) {
                     videos = importedVideos;
+                    videosLoaded = true; // ผู้ใช้ยืนยันแล้วว่าจะแทนที่ข้อมูลเดิม
                     saveToStorage();
                     renderVideoList();
                     updateStats();
@@ -569,27 +584,33 @@ function showNotification(message, type = 'info') {
 
 const API_BASE_URL = 'api';
 
+// ส่งคำขอที่แก้ไขข้อมูล พร้อมรหัสผ่านที่กรอกตอนเข้าหน้านี้
+async function adminFetch(path, method, body) {
+    const password = sessionStorage.getItem('admin_password') || '';
+    const response = await fetch(`${API_BASE_URL}/${path}`, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${encodeURIComponent(password)}`
+        },
+        body: JSON.stringify(body)
+    });
+
+    if (response.status === 401) {
+        throw new Error('รหัสผ่านไม่ถูกต้องหรือถูกเปลี่ยนแล้ว กรุณาเปิดหน้านี้ใหม่');
+    }
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
+}
+
 /**
  * บันทึกรูปภาพไปยัง Cloudflare Functions API
  */
 async function saveImageToServer(filename, base64Data) {
     try {
-        const response = await fetch(`${API_BASE_URL}/upload-image`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                filename: filename,
-                data: base64Data
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const result = await response.json();
+        const result = await adminFetch('upload-image', 'POST', { filename: filename, data: base64Data });
         console.log('✅ Image saved to server:', result.path);
         return result;
 
@@ -604,21 +625,7 @@ async function saveImageToServer(filename, base64Data) {
  */
 async function deleteImageFromServer(filename) {
     try {
-        const response = await fetch(`${API_BASE_URL}/delete-image`, {
-            method: 'DELETE',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                filename: filename
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const result = await response.json();
+        const result = await adminFetch('delete-image', 'DELETE', { filename: filename });
         console.log('✅ Image deleted from server:', filename);
         return result;
 
@@ -633,25 +640,17 @@ async function deleteImageFromServer(filename) {
  */
 async function saveVideosToServer() {
     try {
+        if (!videosLoaded) {
+            throw new Error(NOT_LOADED_MESSAGE);
+        }
+
         // ลบ thumbnailData ออกเพื่อลดขนาดไฟล์
         const cleanVideos = videos.map(v => {
             const { thumbnailData, ...videoWithoutData } = v;
             return videoWithoutData;
         });
 
-        const response = await fetch(`${API_BASE_URL}/save-videos`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(cleanVideos)
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const result = await response.json();
+        const result = await adminFetch('save-videos', 'POST', cleanVideos);
         console.log('✅ Videos saved to server:', result.message);
         return result;
 
@@ -667,6 +666,11 @@ async function saveVideosToServer() {
  * เรียกใช้เมื่อกดปุ่ม "Update" ใน UI
  */
 async function updateVideosJSON() {
+    if (!videosLoaded) {
+        showNotification(`❌ ${NOT_LOADED_MESSAGE}`, 'error');
+        return;
+    }
+
     // แสดงข้อความกำลังโหลด
     const videoCount = videos.length;
     const message = videoCount === 0
@@ -695,7 +699,7 @@ async function updateVideosJSON() {
     } catch (error) {
         // แสดงข้อความ error พร้อมคำแนะนำ
         showNotification(
-            `❌ ไม่สามารถอัพเดตข้อมูลได้!\n\n⚠️ กรุณาตรวจสอบ:\n1. คุณกำลังใช้งานผ่าน 'npx wrangler pages dev' หรือ Deploy บน Cloudflare แล้วใช่หรือไม่?\n2. มีการเชื่อมต่อ R2 Bucket (ชื่อ BUCKET) ในหน้า Settings ของ Cloudflare Pages แล้วหรือยัง?\n3. ตรวจสอบ Console (F12) เพื่อดูรายละเอียดข้อผิดพลาด`,
+            `❌ ไม่สามารถอัพเดตข้อมูลได้! ${error.message}\n\n⚠️ กรุณาตรวจสอบ:\n1. คุณกำลังใช้งานผ่าน 'npx wrangler pages dev' หรือ Deploy บน Cloudflare แล้วใช่หรือไม่?\n2. มีการเชื่อมต่อ R2 Bucket (ชื่อ BUCKET) ในหน้า Settings ของ Cloudflare Pages แล้วหรือยัง?\n3. ตรวจสอบ Console (F12) เพื่อดูรายละเอียดข้อผิดพลาด`,
             'error'
         );
 

@@ -4,15 +4,13 @@ export async function onRequestGet(context) {
     let object = null;
 
     // 1. Try to get from R2 if BUCKET is bound
+    // ถ้า R2 ขัดข้อง ให้ตอบ error (catch ด้านล่าง) ห้ามส่งสำเนาเก่าแทน
+    // เพราะหน้าแอดมินจะบันทึกสำเนาเก่านั้นทับข้อมูลจริง
     if (env.BUCKET) {
-      try {
-        object = await env.BUCKET.get('data/videos.json');
-      } catch (r2Error) {
-        console.error('R2 Error:', r2Error);
-      }
+      object = await env.BUCKET.get('data/videos.json');
     }
 
-    // 2. If not found in R2 or R2 failed, fallback to static asset
+    // 2. If not found in R2, fallback to static asset
     if (object === null) {
       console.log('Falling back to static videos.json...');
 
@@ -31,7 +29,10 @@ export async function onRequestGet(context) {
       if (response.ok) {
         return response;
       }
-      return new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'videos.json not found' }), {
+        status: 502,
+        headers: { 'Content-Type': 'application/json' }
+      });
     }
 
     const headers = new Headers();
@@ -39,6 +40,7 @@ export async function onRequestGet(context) {
     headers.set('etag', object.httpEtag);
     headers.set('Content-Type', 'application/json');
     headers.set('Access-Control-Allow-Origin', '*');
+    headers.set('Cache-Control', 'no-store');
 
     return new Response(object.body, {
       headers,

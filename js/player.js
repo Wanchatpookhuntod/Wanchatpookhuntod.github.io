@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const videoDescription = document.getElementById('video-description');
 
     try {
-        // ดึงจาก R2 เป็นหลัก ถ้าล้มเหลวหรือไม่มีวิดีโอนี้ ให้ใช้สำเนา data/videos.json ในเว็บแทน
-        const JSON_URL = 'https://pub-d6490d66d15543b1bdc77b15d2f43a64.r2.dev/data/videos.json?v=' + Date.now();
+        // ดึงจาก API ของเว็บเอง (ข้อมูลจาก R2) เป็นหลัก ถ้าล้มเหลวหรือไม่มีวิดีโอนี้ ให้ใช้สำเนา data/videos.json ในเว็บแทน
+        const JSON_URL = 'api/get-videos';
         const LOCAL_JSON_URL = 'data/videos.json?v=' + Date.now();
 
         const fetchVideoList = async (url) => {
@@ -32,8 +32,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         let videos = [];
         try {
             videos = await fetchVideoList(JSON_URL);
-        } catch (r2Error) {
-            console.warn('R2 unavailable, using local data/videos.json:', r2Error.message);
+        } catch (apiError) {
+            console.warn('API unavailable, using local data/videos.json:', apiError.message);
         }
         if (!videos.some(v => String(v.id) === String(videoId))) {
             videos = await fetchVideoList(LOCAL_JSON_URL);
