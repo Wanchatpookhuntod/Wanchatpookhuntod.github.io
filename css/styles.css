@@ -19,6 +19,10 @@
     --fib: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
     --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.4' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.32 0 0 0 .29'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
     --inkmask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 0 0 0 -2.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23i)'/%3E%3C/svg%3E");
+    /* kraft: sparse dark and light fiber flecks, very soft mottle */
+    --kfleck-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.25' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.2 0 0 0 0 0.09 3.5 0 0 0 -2.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --kfleck-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.25' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 2.5 0 0 0 -1.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --kmott: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
     --th: 'IBM Plex Sans Thai', sans-serif;
     --head: 'Kanit', 'IBM Plex Sans Thai', sans-serif;
     --hand: 'Sriracha', cursive;
@@ -51,7 +55,7 @@ button { font: inherit; }
 
 /* ---------- paper colours ---------- */
 .news    { background: var(--noise), var(--fib), var(--news); }
-.kraft   { background: var(--noise), var(--fib), var(--kraft); }
+.kraft   { background: var(--noise), var(--kfleck-d), var(--kfleck-l), var(--kmott), var(--kraft); }
 .pinkp   { background: var(--noise), var(--fib), var(--pink); }
 .bluep   { background: var(--noise), var(--fib), var(--blue); color: #fff; }
 .blackp  { background: var(--noise), #1B1A19; color: #F3EEE3; }
@@ -210,7 +214,7 @@ button { font: inherit; }
 
 .sb.b1 { left: 61vw; top: 5vh; width: 17vw; height: 19vw; rotate: 7deg; background: var(--noise), var(--blue); }
 .sb.b2 { left: 3vw; top: calc(19vh + 22vw); width: 26vw; height: 13vw; rotate: -5deg; background: var(--noise), var(--pink); }
-.sb.b3 { left: 60vw; top: 58vh; width: 18vw; height: 22vh; rotate: -9deg; background: var(--noise), var(--kraft); }
+.sb.b3 { left: 60vw; top: 58vh; width: 18vw; height: 22vh; rotate: -9deg; background: var(--noise), var(--kfleck-d), var(--kfleck-l), var(--kraft); }
 .gp { left: 7vw; top: 17vh; width: 57vw; rotate: -2deg; }
 .gp .scrap { aspect-ratio: 1980 / 1027; }
 .gp .t1 { left: -30px; top: -8px; rotate: -38deg; }
@@ -657,7 +661,7 @@ button { font: inherit; }
 .cc .material-symbols-outlined { float: right; font-size: 30px; }
 .cc.fb { background: var(--noise), var(--blue); color: #fff; rotate: -2deg; width: 84%; }
 .cc.em { background: var(--noise), var(--paper); rotate: 1.5deg; margin-left: 10%; }
-.cc.ad { background: var(--noise), var(--kraft); rotate: -1deg; width: 92%; }
+.cc.ad { background: var(--noise), var(--kfleck-d), var(--kfleck-l), var(--kraft); rotate: -1deg; width: 92%; }
 .cc.tm { background: var(--noise), var(--ink); color: #fff; rotate: 2deg; width: 74%; margin-left: 22%; }
 .cc.fb, .cc.em { transition: translate .2s; }
 .cc.fb:hover, .cc.em:hover { translate: 0 -3px; }
