@@ -192,7 +192,7 @@
     /* ---------- slap-in on scroll ---------- */
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); sfx('slap'); }
         });
     }, { threshold: .15, rootMargin: '0px 0px -6% 0px' }) : null;
     function watchSlaps(root) {
@@ -247,6 +247,8 @@
     var pars = [];
     var depthEls = [];
 
+    function sfx(n) { if (window.SFX) window.SFX.play(n); }
+    var heard = { tear: false, strips: false, print: false, stamp: false };
     function frame() {
         mx += (tx - mx) * .08;
         my += (ty - my) * .08;
@@ -263,6 +265,8 @@
                 L.classList.toggle('moving', p > .01);
                 R.classList.toggle('moving', p > .01);
                 L.style.visibility = R.style.visibility = e < .999 ? '' : 'hidden';
+                if (p > .03 && !heard.tear) { heard.tear = true; sfx('tear'); }
+                else if (p < .005) heard.tear = false;
                 if (rvIn) rvIn.style.transform = 'scale(' + (1.12 - .12 * easeOut(clamp((p - .1) / .8))) + ') rotate(' + ((1 - easeOut(clamp(p / .9))) * 3) + 'deg)';
                 depthEls.forEach(function (el) {
                     var d = +el.dataset.depth;
@@ -277,9 +281,13 @@
                 var q = clamp(-sr.top / (stage.offsetHeight - vh));
                 strips.forEach(function (s) {
                     var k = RM ? 1 : easeOut(clamp((q - .04 - s.d) / .5)), m = 1 - k;
+                    if (k > .97 && !s.landed) { s.landed = true; sfx('slap'); }
+                    else if (k < .5) s.landed = false;
                     s.el.style.transform = 'translate(' + (s.dx * m).toFixed(2) + 'vw,' + (s.dy * m).toFixed(2) + 'vh) rotate(' + (s.rot * m).toFixed(2) + 'deg)';
                 });
                 if (cap) cap.classList.toggle('on', q > .68 || RM);
+                if (q > .12 && !heard.strips) { heard.strips = true; sfx('tape'); }
+                else if (q < .02) heard.strips = false;
             }
         }
 
@@ -289,6 +297,10 @@
                 var k2 = RM ? 1 : easeOut(clamp((vh * .92 - pr.top) / (vh * .75)));
                 receipt.style.transform = 'translateY(' + (-(1 - k2) * 86).toFixed(2) + '%)';
                 if (stamp) stamp.classList.toggle('on', k2 > .97);
+                if (k2 > .06 && k2 < .9 && !heard.print) { heard.print = true; sfx('print'); }
+                else if (k2 < .02) heard.print = false;
+                if (k2 > .97 && !heard.stamp) { heard.stamp = true; setTimeout(function () { sfx('stamp'); }, 120); }
+                else if (k2 < .9) heard.stamp = false;
             }
         }
 

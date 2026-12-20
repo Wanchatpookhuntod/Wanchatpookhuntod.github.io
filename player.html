@@ -18,6 +18,7 @@
             <span><b>MULTIMEDIA</b><small>TRU · THEPSATRI</small></span>
             <span class="visually-hidden">สาขาเทคโนโลยีมัลติมีเดีย กลับหน้าแรก</span>
         </a>
+        <div class="nav-r">
         <nav class="nav-links" aria-label="เมนูหลัก">
             <a href="index.html#about">เกี่ยวกับ</a>
             <a href="index.html#programs">สายการเรียน</a>
@@ -25,10 +26,12 @@
             <a href="index.html#workings">ผลงาน</a>
             <a href="index.html#contract">ติดต่อเรา</a>
         </nav>
+        <button class="sfx-btn" type="button" aria-pressed="false" aria-label="เปิดเสียงเอฟเฟกต์"><span class="material-symbols-outlined" aria-hidden="true">volume_off</span></button>
         <!-- Hamburger Menu Button -->
         <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
             <span aria-hidden="true">เมนู</span>
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </div>
         </div>
     </header>
 
@@ -79,6 +82,7 @@
     </div>
 
     <script src="js/player.js"></script>
+    <script src="js/sfx.js"></script>
     <script src="js/collage.js"></script>
     <script>
         function setMobileMenu(open) {
