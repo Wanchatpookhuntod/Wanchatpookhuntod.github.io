@@ -292,8 +292,9 @@ button {
     transition: all 0.3s ease;
 }
 
-.hamburger.active .material-symbols-outlined {
-    transform: rotate(90deg);
+.hamburger:focus-visible {
+    outline: 3px solid #ff0000;
+    outline-offset: 2px;
 }
 
 /* ================================================================ */
@@ -1108,31 +1109,49 @@ button {
         height: 75vh;
     }
 
+    /* Dark gradient behind the hero text so it stays readable over the photo */
+    .banner_head::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 65%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 100%);
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    /* Anchor the text block to the bottom so the button is never clipped */
     .banner_head .text_top_head {
-        top: 82%;
+        top: auto;
+        bottom: 32px;
+        transform: translateX(-50%);
     }
 
     .banner_head .text_top_head div {
-        color: #ff0000;
+        color: #ffffff;
         font-size: 20px;
     }
 
     .banner_head .text_top_head div:first-child {
         font-size: 22px;
-        font-weight: 500px;
+        font-weight: 500;
         margin-bottom: 10px;
-        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
     }
 
     .banner_head .text_top_head div:nth-child(2) {
+        color: #ff1f1f;
         font-size: clamp(30px, 3.5vw, 60px);
+        font-weight: 600;
         margin-bottom: 10px;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
     }
 
     .banner_head .text_top_head div:nth-child(3) {
         font-size: 18px;
-        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
     }
 
     /* Mobile Header */
