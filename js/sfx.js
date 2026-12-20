@@ -90,13 +90,27 @@
             var f = noise(t, .22, 'bandpass', 2600, 3, .35, .02);
             f.frequency.linearRampToValueAtTime(5200, t + .2);
         },
+        /* push pin pressed through paper into the board */
+        pin: function (t) {
+            noise(t, .03, 'highpass', 3000, 1, .5);
+            tone(t, .04, 2400, 1700, .06, 'triangle');
+            tone(t + .012, .08, 160, 70, .4);
+            noise(t + .012, .06, 'lowpass', 900, 1, .35);
+        },
+        /* binder or paper clip snapping shut */
+        clip: function (t) {
+            noise(t, .02, 'bandpass', 3600, 6, .7);
+            tone(t, .03, 2600, 2100, .05, 'square');
+            noise(t + .04, .03, 'bandpass', 2400, 5, .55);
+            tone(t + .04, .05, 1500, 1100, .05, 'square');
+        },
         /* small paper tick for buttons */
         tick: function (t) {
             noise(t, .035, 'highpass', 2500, 1, .5);
             tone(t, .03, 900, 600, .08, 'triangle');
         }
     };
-    var GAP = { tear: .5, slap: .07, stamp: .3, print: .8, tape: .15, tick: .04 };
+    var GAP = { tear: .5, slap: .07, stamp: .3, print: .8, tape: .15, tick: .04, pin: .08, clip: .1 };
 
     function play(name) {
         if (!live() || !SOUNDS[name]) return;

@@ -86,6 +86,36 @@ button { font: inherit; }
 }
 .tape.red  { background: rgba(229, 52, 42, .82); }
 .tape.blue { background: rgba(36, 72, 214, .72); }
+
+/* push pin: glossy head, shadow falling down-right onto the paper */
+:root { --pin-red: #E0342B; --pin-blue: #2E5BE0; --pin-yellow: #F2C21B; --pin-green: #27A567; }
+.pin { position: absolute; top: 12px; left: 50%; width: 26px; height: 26px; margin-left: -13px; z-index: 5; pointer-events: none; }
+.pin::before {
+    content: ""; position: absolute; left: 13px; top: 15px; width: 20px; height: 9px; border-radius: 50%;
+    background: rgba(0, 0, 0, .38); filter: blur(2.5px); rotate: 32deg;
+}
+.pin::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .9) 0 2.5px, rgba(255, 255, 255, 0) 7px),
+        radial-gradient(circle at 50% 50%, var(--pc) 52%, color-mix(in srgb, var(--pc), #000 38%) 100%);
+    box-shadow: 0 2px 1px rgba(0, 0, 0, .3), inset -2px -3px 4px rgba(0, 0, 0, .22), inset 1px 1px 2px rgba(255, 255, 255, .35);
+}
+
+/* binder clip: sits across the top edge, half on the paper */
+.bclip { position: absolute; top: -30px; width: 76px; height: 61px; margin-left: -38px; z-index: 5; pointer-events: none; filter: drop-shadow(2px 5px 3px rgba(0, 0, 0, .35)); }
+.bclip svg { width: 100%; height: 100%; display: block; }
+
+/* paper clip on some work cards */
+.pclip { position: absolute; top: -26px; left: 22px; width: 24px; height: 74px; z-index: 5; pointer-events: none; rotate: -14deg; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .35)); }
+.pclip svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* a pinned card swings a little around its pin on hover */
+.trk:has(.pin) .pc { transform-origin: 50% 25px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .trk:has(.pin):hover .pc { animation: sway 1.4s ease-out; }
+}
+@keyframes sway { 0% { rotate: 0deg; } 18% { rotate: 2.4deg; } 40% { rotate: -1.7deg; } 62% { rotate: .9deg; } 82% { rotate: -.4deg; } 100% { rotate: 0deg; } }
 .sticker {
     filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 10px 8px rgba(0, 0, 0, .3));
 }

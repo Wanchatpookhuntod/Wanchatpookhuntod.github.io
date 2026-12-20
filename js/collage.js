@@ -192,7 +192,7 @@
     /* ---------- slap-in on scroll ---------- */
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); sfx('slap'); }
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); sfx(e.target.querySelector('.pin') ? 'pin' : e.target.querySelector('.pclip, .bclip') ? 'clip' : 'slap'); }
         });
     }, { threshold: .15, rootMargin: '0px 0px -6% 0px' }) : null;
     function watchSlaps(root) {
@@ -203,17 +203,29 @@
 
     /* ---------- gallery cards (built later by video-gallery.js) ---------- */
     var TAPES = ['', 'red', 'blue', ''];
+    var PCLIP = '<svg viewBox="0 0 24 74"><defs><linearGradient id="pcg" x1="0" x2="1"><stop offset="0" stop-color="#7d838a"/><stop offset=".5" stop-color="#f1f3f5"/><stop offset="1" stop-color="#868c93"/></linearGradient></defs>' +
+        '<path d="M8 56 V16 a4 4 0 0 1 8 0 V62 a6.5 6.5 0 0 1 -13 0 V10 a9 9 0 0 1 18 0 V52" fill="none" stroke="url(#pcg)" stroke-width="2.2" stroke-linecap="round"/></svg>';
     function dressCards(grid) {
         grid.querySelectorAll('.video-item:not([data-dressed])').forEach(function (card, i) {
             card.dataset.dressed = '1';
             var r = rng((card.getAttribute('href') || '').length * 31 + i * 7 + 3);
             card.style.setProperty('--r', (r() * 7 - 3.5).toFixed(1) + 'deg');
             card.style.setProperty('--tr', (r() * 10 - 5).toFixed(0) + 'deg');
-            var tape = document.createElement('i');
-            tape.className = 'tape ' + TAPES[i % 4];
-            tape.setAttribute('aria-hidden', 'true');
-            tape.dataset.torn = 'lr'; tape.dataset.amp = '4'; tape.dataset.step = '5';
-            card.insertBefore(tape, card.firstChild);
+            if (i % 3 === 1) {
+                /* every third card is held by a paper clip instead of tape */
+                var clip = document.createElement('i');
+                clip.className = 'pclip';
+                clip.setAttribute('aria-hidden', 'true');
+                clip.innerHTML = PCLIP;
+                card.insertBefore(clip, card.firstChild);
+            } else {
+                var tape = document.createElement('i');
+                tape.className = 'tape ' + TAPES[i % 4];
+                tape.setAttribute('aria-hidden', 'true');
+                tape.dataset.torn = 'lr'; tape.dataset.amp = '4'; tape.dataset.step = '5';
+                card.insertBefore(tape, card.firstChild);
+                tornEl(tape);
+            }
             var thumb = card.querySelector('.video-thumbnail, .video-thumbnail-iframe, .video-container');
             if (thumb) {
                 thumb.dataset.torn = 'trbl'; thumb.dataset.amp = '5';
@@ -223,7 +235,6 @@
             card.dataset.slap = '';
             card.style.setProperty('--d', ((i % 3) * .08) + 's');
             applyTorn(card);
-            tornEl(tape);
         });
         watchSlaps(grid);
     }
