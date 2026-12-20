@@ -439,10 +439,19 @@ button { font: inherit; }
    02 Programs
    ========================================================= */
 .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 70px 110px; padding-bottom: 60px; margin-top: 50px; }
-.trk { position: relative; }
+.trk { position: relative; align-self: start; }
+/* room at the bottom of each card for its illustration (art height minus overhang) */
+@media (min-width: 761px) {
+    .trk:nth-child(1) .trk-paper { padding-bottom: 420px; }
+    .trk:nth-child(3) .trk-paper { padding-bottom: 420px; }
+    .trk:nth-child(4) .trk-paper { padding-bottom: 320px; }
+    .trk:nth-child(5) .trk-paper { padding-bottom: 310px; }
+    .trk:nth-child(6) .trk-paper { padding-bottom: 280px; }
+    .trk:nth-child(7) .trk-paper { padding-bottom: 120px; }
+}
 .trk:nth-child(even) { margin-top: 190px; }
 .trk .wrapr { rotate: var(--r); }
-.trk-paper { position: relative; padding: 40px 40px 180px; background: var(--noise), var(--paper); }
+.trk-paper { position: relative; padding: 40px 40px 210px; background: var(--noise), var(--paper); }
 .trk:nth-child(2) .trk-paper { background: var(--noise), var(--yellow); }
 .trk:nth-child(3) .trk-paper { background: var(--noise), var(--pink); }
 .trk:nth-child(4) .trk-paper { background: var(--noise), var(--mint); }
@@ -453,9 +462,9 @@ button { font: inherit; }
 .trk .en { font-family: var(--mono); font-size: 15.6px; letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 14px; opacity: .75; }
 .trk p.d { font-size: 19.2px; line-height: 1.75; max-width: 40ch; }
 .trk .tape { top: -15px; left: 40px; rotate: -5deg; }
-.trk-art { position: absolute; left: -60px; right: auto; bottom: -90px; width: 325px; z-index: 3; }
-.trk:nth-child(even) .trk-art { left: auto; right: -60px; }
-.trk-art.photo { width: 351px; }
+.trk-art { position: absolute; left: -30px; right: auto; bottom: -50px; width: 422px; z-index: 3; }
+.trk:nth-child(even) .trk-art { left: auto; right: -30px; }
+.trk-art.photo { width: 456px; }
 .trk-art.photo .scrap { aspect-ratio: 16 / 10; }
 .trk:nth-child(7) .trk-art.vrp { left: auto; right: -470px; bottom: 10px; width: 380px; }
 .trk-art.vrp .vr2 { position: absolute; width: 52%; left: -16%; bottom: 34%; z-index: 2; }
