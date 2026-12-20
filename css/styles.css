@@ -383,8 +383,8 @@ button { font: inherit; }
 .sn:nth-child(3) { rotate: -1deg; }
 .sn:nth-child(3) .sn-paper { --c: var(--sky); background-position: 0 0, 0 0, 430px 330px, 0 0, 0 0; }
 .notes3 .sn, .notes3 .sn .pc, .notes3 .sn-paper { height: 100%; }
-.sn h4 { font-family: var(--hand); font-size: 30px; font-weight: 400; margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px; }
-.sn h4 span { font-family: 'Abril Fatface', serif; font-size: 44px; line-height: 1; color: var(--red); }
+.sn h4 { font-family: var(--head); font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; }
+.sn h4 .snl { font-size: 40px; }
 .sn p, .sn li { font-size: 16px; line-height: 1.75; }
 .sn ul { padding-left: 18px; }
 .sn .tape { top: -14px; left: 50%; translate: -50% 0; rotate: -4deg; width: 96px; }
