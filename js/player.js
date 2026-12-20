@@ -106,9 +106,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const studentInfo = document.createElement('p');
                 studentInfo.className = 'video-student';
                 studentInfo.textContent = `โดย: ${video.studentName}`;
-                studentInfo.style.color = '#ff0404';
-                studentInfo.style.fontWeight = '500';
-                studentInfo.style.marginTop = '10px';
                 videoDescription.parentElement.appendChild(studentInfo);
             }
         } else {

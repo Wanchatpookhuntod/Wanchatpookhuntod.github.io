@@ -1,54 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Player - Multimedia TRU</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Athiti:wght@400;600&display=swap" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Pridi:wght@300;400;500;600&family=Sriracha&family=Space+Mono:wght@400;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="top-fixed-image"> 
-        <img src="images/mobile_tab_background.png" alt="Top Image">
-        <div class="menu_bar">
-            <div><a href="index.html"><img src="images/logo_multimedia.png" alt="Logo"></a></div>
-            <div><a href="index.html#about">เกี่ยวกับ</a></div>
-            <div><a href="index.html#course">หลักสูตร</a></div>
-            <div><a href="index.html#workings">ผลงาน</a></div>
-            <div><a href="index.html#contract">ติดต่อเรา</a></div>
-            <div>MULTIMEDIA TECHNOLOGY</div>
+    <header class="site-nav">
+        <a class="brand" href="index.html">
+            <img src="images/logo_multimedia_red.png" alt="โลโก้สาขาเทคโนโลยีมัลติมีเดีย">
+            <span>MULTIMEDIA<br>TECHNOLOGY</span>
+        </a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+            <a href="index.html#about">เกี่ยวกับ</a>
+            <a href="index.html#course">หลักสูตร</a>
+            <a href="index.html#workings">ผลงาน</a>
+            <a href="index.html#contract">ติดต่อเรา</a>
+        </nav>
+        <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </div>
-    </div>
-
-    <div class="tab_mobile">
-        <div class="icon">
-            <a href="#top"><img src="images/logo_multimedia.png" alt=""></a>
-        </div>
-        <div class="tab">
-            <img src="images/mobile_tab_background.png">
-        </div>
-    </div>
-
-    <!-- Hamburger Menu Button -->
-    <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu" style="
-    right: 3%; top: 8%">
-        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-    </div>
+    </header>
 
     <div class="menu_mobile" id="mobileMenu">
         <div class="mobile_nav_items">
-            <div class="nav_item"><a href="index.html">หน้าแรก</a></div>
-            <div class="nav_item"><a href="index.html#about">เกี่ยวกับ</a></div>
-            <div class="nav_item"><a href="index.html#course">หลักสูตร</a></div>
-            <div class="nav_item"><a href="index.html#workings">ผลงาน</a></div>
-            <div class="nav_item"><a href="index.html#contract">ติดต่อเรา</a></div>
+            <div class="nav_item"><a href="index.html"><span>00</span>หน้าแรก</a></div>
+            <div class="nav_item"><a href="index.html#about"><span>01</span>เกี่ยวกับ</a></div>
+            <div class="nav_item"><a href="index.html#course"><span>02</span>หลักสูตร</a></div>
+            <div class="nav_item"><a href="index.html#workings"><span>03</span>ผลงาน</a></div>
+            <div class="nav_item"><a href="index.html#contract"><span>04</span>ติดต่อเรา</a></div>
         </div>
+        <p class="menu-note">made with ♥ in Lopburi</p>
     </div>
 
-    
     <div class="video-player-wrapper">
+        <a class="back-link" href="index.html#workings">← กลับไปหน้าผลงาน</a>
         <div class="video-player-container" id="video-player-content">
             <!-- Video player and details will be injected here by player.js -->
             <div id="player-frame" class="player-frame"></div>
@@ -67,7 +58,7 @@
                 </div>
                 <div class="footer-social">
                     <a href="https://www.facebook.com/multimedia.tru" target="_blank" class="social-link">
-                        <span>📘 Facebook</span>
+                        <span>Facebook</span>
                     </a>
                 </div>
             </div>

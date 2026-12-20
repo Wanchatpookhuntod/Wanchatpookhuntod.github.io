@@ -1,274 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multimedia TRU</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Pridi:wght@300;400;500;600&family=Sriracha&family=Space+Mono:wght@400;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Athiti:wght@200;300;400;500;600;700&display=swap" />
-
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="top-fixed-image"> 
-        <img src="images/mobile_tab_background.png" alt="Top Image">
-        <div class="menu_bar">
-            <div><a href="#top"><img src="images/logo_multimedia.png" alt=""></a></div>
-            <div><a href="#about">เกี่ยวกับ</a></div>
-            <div><a href="#course">หลักสูตร</a></div>
-            <div><a href="#workings">ผลงาน</a></div>
-            <div><a href="#contract">ติดต่อเรา</a></div>
-            <div>MULTIMEDIA TECHNOLOGY</div>
+    <!-- Site Navigation -->
+    <header class="site-nav">
+        <a class="brand" href="#top">
+            <img src="images/logo_multimedia_red.png" alt="โลโก้สาขาเทคโนโลยีมัลติมีเดีย">
+            <span>MULTIMEDIA<br>TECHNOLOGY</span>
+        </a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+            <a href="#about">เกี่ยวกับ</a>
+            <a href="#course">หลักสูตร</a>
+            <a href="#workings">ผลงาน</a>
+            <a href="#contract">ติดต่อเรา</a>
+        </nav>
+        <!-- Hamburger Menu Button -->
+        <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </div>
-    </div>
-
-    <div id="top" style="height: 1px; z-index: 50;">;</div>
-
-    <div class="tab_mobile">
-        <div class="icon">
-            <a href="#top"><img src="images/logo_multimedia.png" alt=""></a>
-        </div>
-        <div class="tab">
-            <img src="images/mobile_tab_background.png">
-        </div>
-    </div>
-
-    <!-- Hamburger Menu Button -->
-    <div class="hamburger" onclick="toggleMobileMenu()" role="button" tabindex="0" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
-        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-    </div>
+    </header>
 
     <div class="menu_mobile" id="mobileMenu">
         <div class="mobile_nav_items">
-            <div class="nav_item"><a href="#top">หน้าแรก</a></div>
-            <div class="nav_item"><a href="#about">เกี่ยวกับ</a></div>
-            <div class="nav_item"><a href="#course">หลักสูตร</a></div>
-            <div class="nav_item"><a href="#workings">ผลงาน</a></div>
-            <div class="nav_item"><a href="#contract">ติดต่อเรา</a></div>
+            <div class="nav_item"><a href="#top"><span>00</span>หน้าแรก</a></div>
+            <div class="nav_item"><a href="#about"><span>01</span>เกี่ยวกับ</a></div>
+            <div class="nav_item"><a href="#course"><span>02</span>หลักสูตร</a></div>
+            <div class="nav_item"><a href="#workings"><span>03</span>ผลงาน</a></div>
+            <div class="nav_item"><a href="#contract"><span>04</span>ติดต่อเรา</a></div>
+        </div>
+        <p class="menu-note">made with ♥ in Lopburi</p>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-text">
+            <p class="kicker">สาขาวิชาเทคโนโลยีมัลติมีเดีย ✶ TRU</p>
+            <h1>สร้างสรรค์<br><span class="mark">ความงาม</span><br>ผ่านเทคโนโลยี</h1>
+            <p class="hero-en">MULTIMEDIA TECHNOLOGY</p>
+            <p class="hero-uni">มหาวิทยาลัยราชภัฏเทพสตรี</p>
+            <a class="btn-ink" href="#about">เรียนรู้เพิ่มเติม <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="hero-photo">
+            <span class="tape tape-left" aria-hidden="true"></span>
+            <span class="tape tape-right" aria-hidden="true"></span>
+            <span class="sticker sticker-round" aria-hidden="true">ART<br>×<br>TECH</span>
+            <img src="images/01_hero_banner.jpg" alt="นักศึกษาสาขาเทคโนโลยีมัลติมีเดียกำลังทำงานสร้างสรรค์">
+            <figcaption>พวกเราชาวมัลติฯ ✿</figcaption>
+        </figure>
+    </section>
+
+    <!-- Marquee strip -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>ART ✶ GRAPHIC ✶ 2D ANIMATION ✶ 3D MODELING ✶ VIDEO ✶ GAME ✶ VR / AR ✶&nbsp;</span>
+            <span>ART ✶ GRAPHIC ✶ 2D ANIMATION ✶ 3D MODELING ✶ VIDEO ✶ GAME ✶ VR / AR ✶&nbsp;</span>
         </div>
     </div>
 
-    <div class="banner_head">
-        <img src="images/01_hero_banner.jpg" alt="Header Banner">
-        <div class="text_top_head">
-            
-            <div>สร้างสรรค์ความงามผ่านเทคโนโลยี</div>
-            <div>MULTIMEDIA TECHNOLOGY</div>
-            <div>มหาวิทยาลัยราชภัฏเทพสตรี</div>
-            <div class="btn">
-                <a href="#about"><button style="border-radius: 10px;">เรียนรู้เพิ่มเติม</button></a> 
+    <!-- About -->
+    <section class="about" id="about">
+        <header class="section-head">
+            <span class="section-no">01</span>
+            <h2>เกี่ยวกับสาขาวิชา<br>เทคโนโลยีมัลติมีเดีย</h2>
+        </header>
+
+        <div class="about-intro">
+            <img class="icon-red" src="images/logo_multimedia_red.png" alt="">
+            <div>
+                <h3 class="about-lead">สาขาวิชาเทคโนโลยีมัลติมีเดีย<br>มหาวิทยาลัยราชภัฏเทพสตรี</h3>
+                <p class="about-paragraph">
+                    มุ่งเน้นการบูรณาการความรู้และทักษะด้านศิลปะ ความคิดสร้างสรรค์ และเทคโนโลยีเข้าด้วยกัน เพื่อตอบสนองต่อความต้องการ ของอุตสาหกรรมดิจิทัลในปัจจุบันและอนาคต
+                </p>
+                <p class="about-paragraph">
+                    เนื้อหาการเรียนการสอนครอบคลุมการสร้างสรรค์งานดิจิทัล และนวัตกรรมในหลากหลายมิติ อาทิ การออกแบบกราฟิก 2D/3D ภาพถ่าย แอนิเมชัน การผลิตวิดีโอ การออกแบบพัฒนาเกม และ เทคโนโลยีโลกเสมือนจริงโดยมีเป้าหมายในการผลิตบัณฑิต ให้เป็นผู้สร้างสรรค์ความงามทางดิจิทัลมืออาชีพ
+                </p>
             </div>
         </div>
-    </div>
 
-    <div class="line_head"></div>
-    <div class="line_head" style="background-color: #0f0f0f; height: 60px"></div>
-
-    <div class="head_section" id="about">
-        <div>เกี่ยวกับสาขาวิชาเทคโนโลยีมัลติมีเดีย</div>
-        
-    </div>
-    <div class="con-icon-red">
-        <img class="icon-red" src="images/logo_multimedia_red.png">
-    </div>
-
-    <div class="about-content" style="padding-bottom: 100px;">
-        <div>
-            <h5 class="about-paragraph" style="color: red; font-size: 32px;">
-                สาขาวิชาเทคโนโลยีมัลติมีเดีย <br>
-                มหาวิทยาลัยราชภัฏเทพสตรี
-            </h5>
-            <div class="about-paragraph" style="width: 100%;">
-                
-                มุ่งเน้นการบูรณาการความรู้และทักษะด้านศิลปะ ความคิดสร้างสรรค์ และเทคโนโลยีเข้าด้วยกัน เพื่อตอบสนองต่อความต้องการ ของอุตสาหกรรมดิจิทัลในปัจจุบันและอนาคต<br><br>
-                เนื้อหาการเรียนการสอนครอบคลุมการสร้างสรรค์งานดิจิทัล และนวัตกรรมในหลากหลายมิติ อาทิ การออกแบบกราฟิก 2D/3D ภาพถ่าย แอนิเมชัน การผลิตวิดีโอ การออกแบบพัมนาเกม และ เทคโนโลยีโลกเสมือนจริงโดยมีเป้าหมายในการผลิตบัณฑิต ให้เป็นผู้สร้างสรรค์ความงามทางดิจิทัลมืออาชีพ
-            </div>
-            <div class="about-paragraph" style="width: 100%;">
-                <h5 class="obj-head" style="margin-left: 0; text-align: left;">ปรัชญา</h5>
-                <div class="obj-paragraph" style="text-align: left; width: 100%; ;">
-                    <div>
-                        
-                    </div>
-                    ผลิตบัณฑิตที่พึงประสงค์ มีความรู้ความสามารถในการสร้างสรรค์งานด้านเทคโนโลยีมัลติมีเดีย <br>อย่างมีคุณภาพ มีคุณธรรมจริยธรรม เพื่อเสริมสร้างพัฒนาท้องถิ่นอย่างยั่งยืน
-                </div>
-            </div>
-            <div class="about-paragraph" style="width: 100%; display: flex; flex-direction: column; align-items: flex-end;">
-                <h5 class="obj-head" style="margin-right: 0; text-align: right;">วิสัยทัศน์</h5> 
-                <div class="obj-paragraph" style="text-align: right; width: 100%;">ผลิตบัณฑิตที่มีความรู้ด้านเทคโนโลยีมัลติมีเดีย สร้างสรรค์นวัตกรรมสู่ชุมชนท้องถิ่นอย่างยั่งยืน</div>
-                    
-            
-                
-            </div>
-            <div class="about-paragraph" style="width: 100%;">
-                <h5 class="obj-head" style="margin-left:0; text-align: left;">พันธกิจ</h5>
-                <div class="obj-paragraph" style="text-align: left; width: 100%;">
-                    - ผลิตบัณฑิตให้มีความรู้ทักษะด้านเทคโนโลยีมัลติมีเดียที่ทันสมัย <br>
-                    - พัฒนาความร่วมมือกับเครือข่ายในการบริการวิชาการ ด้านเทคโนโลยีมัลติมีเดียสู่ชุมชนและหน่วยงานต่าง ๆ <br>
-                    - ทำนุบำรุงศิลปวัฒนธรรมและอนุรักษ์ภูมิปัญญาท้องถิ่น <br>
-                </div>
-            </div>
-
-            <div class="about-paragraph" style="width: 100%;">
-                <h5 class="obj-head" style="margin-left:0; text-align: left;">ผลลัพธ์การเรียนรู้</h5>
-                <div class="obj-paragraph" style="text-align: left; width: 100%;">
-
-                    <p>
-                        - อธิบายแนวคิด ทฤษฎี ด้านศิลปะ การออกแบบ การสื่อสาร และเทคโนโลยีคอมพิวเตอร์ <br>&nbsp;&nbsp; เพื่อใช้ในการพัฒนางานมัลติมีเดีย
-                    </p>
-                    <p>
-                        - ออกแบบและผลิตผลงานมัลติมีเดีย ให้สอดคล้องกับบริบทและการเปลี่ยนแปลงทางเทคโนโลยี 
-                    </p>
-                    <p>
-                        - ประยุกต์ใช้ความรู้และเทคโนโลยีด้านมัลติมีเดีย ตอบโจทย์ความต้องการของภาคอุตสาหกรรม เศรฐกิจ สังคม <br>&nbsp;&nbsp; และวัฒนธรรม
-                    </p>
-                    <p>
-                        - คิดริเริ่ม สร้างสรรค์ และนำเสนอผลงานมัลติมีเดียอย่างเป็นระบบ โดยคำนึงถึงแนวคิด <br>&nbsp;&nbsp; และกระบวนการที่มีประสิทธิภาพ
-                    </p>
-                    <p>
-                        - ปฏิบัติตนตามหลักคุณธรรมและจริยธรรมทางวิชาชีพ แสดงภาวะผู้นำ สามารถทำงานเป็นทีม <br>&nbsp;&nbsp; และแสวงหาความรู้ตลอดชีวิต
-                    </p>
-                </div>
-            </div>
+        <div class="notes">
+            <article class="note note-yellow">
+                <span class="tape" aria-hidden="true"></span>
+                <h4 class="obj-head">ปรัชญา</h4>
+                <p class="obj-paragraph">ผลิตบัณฑิตที่พึงประสงค์ มีความรู้ความสามารถในการสร้างสรรค์งานด้านเทคโนโลยีมัลติมีเดียอย่างมีคุณภาพ มีคุณธรรมจริยธรรม เพื่อเสริมสร้างพัฒนาท้องถิ่นอย่างยั่งยืน</p>
+            </article>
+            <article class="note note-white">
+                <span class="tape" aria-hidden="true"></span>
+                <h4 class="obj-head">วิสัยทัศน์</h4>
+                <p class="obj-paragraph">ผลิตบัณฑิตที่มีความรู้ด้านเทคโนโลยีมัลติมีเดีย สร้างสรรค์นวัตกรรมสู่ชุมชนท้องถิ่นอย่างยั่งยืน</p>
+            </article>
+            <article class="note note-pink">
+                <span class="tape" aria-hidden="true"></span>
+                <h4 class="obj-head">พันธกิจ</h4>
+                <ul class="obj-paragraph">
+                    <li>ผลิตบัณฑิตให้มีความรู้ทักษะด้านเทคโนโลยีมัลติมีเดียที่ทันสมัย</li>
+                    <li>พัฒนาความร่วมมือกับเครือข่ายในการบริการวิชาการ ด้านเทคโนโลยีมัลติมีเดียสู่ชุมชนและหน่วยงานต่าง ๆ</li>
+                    <li>ทำนุบำรุงศิลปวัฒนธรรมและอนุรักษ์ภูมิปัญญาท้องถิ่น</li>
+                </ul>
+            </article>
         </div>
-    </div>
 
-
-
-
-    <!-- Banner 1: Creative & Digital Art (Image Left, Text Right) -->
-    <div class="banner banner_right">
-        <div class="content-wrapper">
-            <div class="image-section">
-                <img src="images/02_creative_digital_art.png" alt="Creative and Digital Art Students" style="width: 90%; display: block; margin: 0 auto;">
-            </div>
-            
-            <div class="text-section">
-                <div class="title-th">ความคิดสร้างสรรค์และ<br>ศิลปะดิจิทัล</div>
-                <div class="title-en">CREATIVE & DIGITAL ART</div>
-                <div class="detail-text">
-                    ปลดล็อกศักยภาพด้านความคิดสร้างสรรค์ผ่าน<br>
-                    การเรียนรู้พื้นฐานศิลปะ การออกแบบ<br>
-                    การเล่าเรื่อง ศิลปะดิจิทัล เพื่อสร้างผลงานที่มี<br>
-                    เอกลักษณ์และน่าประทับใจ
-                </div>
-            </div>
+        <div class="outcomes">
+            <h4 class="obj-head">ผลลัพธ์การเรียนรู้</h4>
+            <ol class="outcome-list">
+                <li>อธิบายแนวคิด ทฤษฎี ด้านศิลปะ การออกแบบ การสื่อสาร และเทคโนโลยีคอมพิวเตอร์ เพื่อใช้ในการพัฒนางานมัลติมีเดีย</li>
+                <li>ออกแบบและผลิตผลงานมัลติมีเดีย ให้สอดคล้องกับบริบทและการเปลี่ยนแปลงทางเทคโนโลยี</li>
+                <li>ประยุกต์ใช้ความรู้และเทคโนโลยีด้านมัลติมีเดีย ตอบโจทย์ความต้องการของภาคอุตสาหกรรม เศรษฐกิจ สังคม และวัฒนธรรม</li>
+                <li>คิดริเริ่ม สร้างสรรค์ และนำเสนอผลงานมัลติมีเดียอย่างเป็นระบบ โดยคำนึงถึงแนวคิดและกระบวนการที่มีประสิทธิภาพ</li>
+                <li>ปฏิบัติตนตามหลักคุณธรรมและจริยธรรมทางวิชาชีพ แสดงภาวะผู้นำ สามารถทำงานเป็นทีม และแสวงหาความรู้ตลอดชีวิต</li>
+            </ol>
         </div>
-    </div>
-    
-    <div class="spacer"></div>
-    
-    <!-- Banner 2: Graphic Design (Text Left, Image Right) -->
-    <div class="banner banner_left">
-        <div class="content-wrapper">
-            <div class="text-section">
-                <div class="title-th">การออกแบบกราฟิก</div>
-                <div class="title-en">GRAPHIC DESIGN</div>
-                <div class="detail-text">
-                    เชี่ยวชาญการออกแบบ กราฟิก ทั้งภาพนิ่ง
-                    Infographic และสื่อสิ่งพิมพ์ทุกรูปแบบ
-                    ด้วยเครื่องมือมาตรฐานระดับโลก
-                    เพื่อการสื่อสารที่ทรงพลัง   
-                </div>
-            </div>
-             <div class="image-section">
-                <img src="images/03_graphic_design.png" alt="Graphic Design on Computer" style="margin-top: 0%;">
-            </div>
-        </div>
-    </div>
+    </section>
 
+    <!-- Programs -->
+    <section class="programs">
+        <p class="programs-label">เรียนอะไรบ้าง? <span>7 เส้นทางสร้างสรรค์</span></p>
 
-    <!-- Banner 3: 2D Animation (Image Left, Text Right) -->
-    <div class="banner banner_right">
-        <div class="content-wrapper">
-            <div class="image-section" style=" padding-left: 0; display: flex; justify-content: flex-end;">
-                <img src="images/04_2d_animation.png" alt="2D Animation Students" style="width: 90%; display: block;">
+        <article class="program">
+            <div class="program-media"><img src="images/02_creative_digital_art.png" alt="นักศึกษาสร้างงานศิลปะดิจิทัล"></div>
+            <div class="program-text">
+                <span class="program-no">01</span>
+                <h3 class="title-th">ความคิดสร้างสรรค์และศิลปะดิจิทัล</h3>
+                <p class="title-en">Creative &amp; Digital Art</p>
+                <p class="detail-text">ปลดล็อกศักยภาพด้านความคิดสร้างสรรค์ผ่านการเรียนรู้พื้นฐานศิลปะ การออกแบบ การเล่าเรื่อง ศิลปะดิจิทัล เพื่อสร้างผลงานที่มีเอกลักษณ์และน่าประทับใจ</p>
             </div>
-            
-            <div class="text-section">
-                <div class="title-th">แอนิเมชัน 2 มิติ</div>
-                <div class="title-en">2D Animation</div>
-                <div class="detail-text">
-                    เรียนรู้เทคนิคการสร้าง แอนิเมชัน 2 มิติ ตั้งแต่การวาด การออกแบบตัวละคร ออกแบบฉาก การสร้างการเคลื่อนไหว เพื่อใช้ในงานโฆษณาและสื่อออนไลน์
-                </div>
-            </div>
-        </div>
-    </div>
+        </article>
 
+        <article class="program">
+            <div class="program-media"><img src="images/03_graphic_design.png" alt="การออกแบบกราฟิกบนคอมพิวเตอร์"></div>
+            <div class="program-text">
+                <span class="program-no">02</span>
+                <h3 class="title-th">การออกแบบกราฟิก</h3>
+                <p class="title-en">Graphic Design</p>
+                <p class="detail-text">เชี่ยวชาญการออกแบบ กราฟิก ทั้งภาพนิ่ง Infographic และสื่อสิ่งพิมพ์ทุกรูปแบบ ด้วยเครื่องมือมาตรฐานระดับโลก เพื่อการสื่อสารที่ทรงพลัง</p>
+            </div>
+        </article>
 
-    <!-- Banner 4: 3D Animation & Modeling (Text Left, Image Right) -->
-    <div class="banner banner_left">
-        <div class="content-wrapper">
-            <div class="text-section">
-                <div class="title-th">แอนิเมชัน และ โมเดล 3 มิติ</div>
-                <div class="title-en">3D Animation & Modeling</div>
-                <div class="detail-text">
-                    ก้าวเข้าสู่โลก 3 มิติ ด้วยการเรียนรู้การสร้าง โมเดล 3 มิติ
-                    การออกแบบตัวละคร การออกแบบฉาก การสร้าง texture การจัดแสง และการทำแอนิเมชัน 3 มิติ สำหรับวงการเกมและภาพยนตร์
-                </div>
+        <article class="program">
+            <div class="program-media"><img src="images/04_2d_animation.png" alt="ตัวละครแอนิเมชัน 2 มิติ ผลงานนักศึกษา"></div>
+            <div class="program-text">
+                <span class="program-no">03</span>
+                <h3 class="title-th">แอนิเมชัน 2 มิติ</h3>
+                <p class="title-en">2D Animation</p>
+                <p class="detail-text">เรียนรู้เทคนิคการสร้าง แอนิเมชัน 2 มิติ ตั้งแต่การวาด การออกแบบตัวละคร ออกแบบฉาก การสร้างการเคลื่อนไหว เพื่อใช้ในงานโฆษณาและสื่อออนไลน์</p>
             </div>
-            <div class="image-section" style=" padding-right: 0; display: flex; justify-content: flex-end;">
-                <img src="images/05_3d_animation.png" alt="3D Animation and Modeling"
-                style="width: 85%;"">
-                
-            </div>
-        </div>
-    </div>
+        </article>
 
-    <!-- Banner 5: ideo Production & Editing (Text Left, Image Right) -->
-    <div class="banner banner_left">
-        <div class="content-wrapper">
-            <div class="text-section">
-                <div class="title-th">ผลิตวิดีโอและภาพยนตร์</div>
-                <div class="title-en">Video Production & Editing</div>
-                <div class="detail-text">
-                    พัฒนาทักษะการ ผลิตวิดีโอ อย่างมืออาชีพ ตั้งแต่การวางแผน การถ่ายทำ การจัดแสง ไปจนถึงเทคนิคการตัดต่อ การทำ Visual Effects และ Motion Graphics ที่พร้อมออกอากาศ
-                </div>
+        <article class="program">
+            <div class="program-media"><img src="images/05_3d_animation.png" alt="ตัวละครแอนิเมชัน 3 มิติ"></div>
+            <div class="program-text">
+                <span class="program-no">04</span>
+                <h3 class="title-th">แอนิเมชัน และ โมเดล 3 มิติ</h3>
+                <p class="title-en">3D Animation &amp; Modeling</p>
+                <p class="detail-text">ก้าวเข้าสู่โลก 3 มิติ ด้วยการเรียนรู้การสร้าง โมเดล 3 มิติ การออกแบบตัวละคร การออกแบบฉาก การสร้าง texture การจัดแสง และการทำแอนิเมชัน 3 มิติ สำหรับวงการเกมและภาพยนตร์</p>
             </div>
-             <div class="image-section">
-                <img src="images/06_video_production.png" alt="Video Production and Editing">
-            </div>
-        </div>
-    </div>
+        </article>
 
-   
-    <div class="banner banner_left">
-        <div class="content-wrapper">
-            <div class="text-section">
-                <div class="title-th">การออกแบบและพัฒนาเกม</div>
-                <div class="title-en">Game Design & Development</div>
-                <div class="detail-text">
-                    ก้าวเข้าสู่โลกของ เกม ด้วยการเรียนรู้หลักการออกแบบเกม การพัฒนาต้นแบบ การใช้เครื่องมือสร้างเกม 
-                    เพื่อสร้างสรรค์ประสบการณ์แบบ Interactive
-                </div>
+        <article class="program">
+            <div class="program-media"><img src="images/06_video_production.png" alt="นักศึกษาถ่ายวิดีโอในสตูดิโอ"></div>
+            <div class="program-text">
+                <span class="program-no">05</span>
+                <h3 class="title-th">ผลิตวิดีโอและภาพยนตร์</h3>
+                <p class="title-en">Video Production &amp; Editing</p>
+                <p class="detail-text">พัฒนาทักษะการ ผลิตวิดีโอ อย่างมืออาชีพ ตั้งแต่การวางแผน การถ่ายทำ การจัดแสง ไปจนถึงเทคนิคการตัดต่อ การทำ Visual Effects และ Motion Graphics ที่พร้อมออกอากาศ</p>
             </div>
-             <div class="image-section">
-                <img src="images/07_game_development.png" alt="Game Design and Development">
-            </div>
-        </div>
-    </div>
+        </article>
 
+        <article class="program">
+            <div class="program-media"><img src="images/07_game_development.png" alt="หน้าจอเกมผลงานนักศึกษา"></div>
+            <div class="program-text">
+                <span class="program-no">06</span>
+                <h3 class="title-th">การออกแบบและพัฒนาเกม</h3>
+                <p class="title-en">Game Design &amp; Development</p>
+                <p class="detail-text">ก้าวเข้าสู่โลกของ เกม ด้วยการเรียนรู้หลักการออกแบบเกม การพัฒนาต้นแบบ การใช้เครื่องมือสร้างเกม เพื่อสร้างสรรค์ประสบการณ์แบบ Interactive</p>
+            </div>
+        </article>
 
-    <div class="banner banner_right">
-        <div class="content-wrapper">
-            <div class="text-section">
-                <div class="title-th">เทคโนโลยีเสมือนและโลกใหม่</div>
-                <div class="title-en">Virtual & Extended Reality</div>
-                <div class="detail-text">
-                    ทำความเข้าใจและสร้างสรรค์เนื้อหาบน เทคโนโลยีเสมือน
-                    (Virtual Technology) ทั้ง AR (Augmented Reality) และ VR (Virtual Reality) รวมถึงการประยุกต์ใช้ในยุคของ Metaverse เพื่อสร้างนวัตกรรมใหม่ ๆ
-                </div>
+        <article class="program">
+            <div class="program-media program-media-narrow"><img src="images/08_virtual_reality.png" alt="นักศึกษาใช้อุปกรณ์ VR"></div>
+            <div class="program-text">
+                <span class="program-no">07</span>
+                <h3 class="title-th">เทคโนโลยีเสมือนและโลกใหม่</h3>
+                <p class="title-en">Virtual &amp; Extended Reality</p>
+                <p class="detail-text">ทำความเข้าใจและสร้างสรรค์เนื้อหาบน เทคโนโลยีเสมือน (Virtual Technology) ทั้ง AR (Augmented Reality) และ VR (Virtual Reality) รวมถึงการประยุกต์ใช้ในยุคของ Metaverse เพื่อสร้างนวัตกรรมใหม่ ๆ</p>
             </div>
-             <div class="image-section">
-                <img src="images/08_virtual_reality.png" alt="Virtual and Extended Reality" 
-                style="width: 50%; display: block; margin: 0 auto;">
-            </div>
-        </div>
-    </div>
-    
-    <div class="head_section" id="course">
-        <div>หลักสูตรเทคโนโลยีมัลติมีเดีย</div>
-    </div>
+        </article>
+    </section>
+
+    <!-- Course -->
+    <header class="section-head section-head-dark" id="course">
+        <span class="section-no">02</span>
+        <h2>หลักสูตรเทคโนโลยีมัลติมีเดีย</h2>
+    </header>
 
     <div class="course-subtitle-before">
         <div>โครงสร้างหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีมัลติมีเดีย (หลักสูตรปรับปรุง พ.ศ. 2569)</div>
@@ -295,7 +226,7 @@
                 
                 <div class="course-table">
                     <div class="table-header">
-                        <div class=".col-code-head">รหัสวิชา</div>
+                        <div class="col-code-head">รหัสวิชา</div>
                         <div class="col-name">ชื่อวิชา</div>
                         <div class="col-credit">จำนวนหน่วยกิต<br><span class="credit-detail">(บรรยาย-ปฏิบัติ-ค้นคว้า)</span></div>
                     </div>
@@ -622,8 +553,10 @@
     <!-- Video Gallery Section -->
     <div class="video-gallery-section">
 
-        <div class="head_section" id="workings" style="background-color:  #0f0f0f;"> 
-        <div>ผลงานนักศึกษาสาขาเทคโนโลยีมัลติมีเดีย</div></div>
+        <header class="section-head" id="workings">
+            <span class="section-no">03</span>
+            <h2>ผลงานนักศึกษา<br>สาขาเทคโนโลยีมัลติมีเดีย</h2>
+        </header>
         <div class="container">
             <div class="section-header">
                 <h4>รวมผลงานสร้างสรรค์และโครงการจบการศึกษาของ นักศึกษาสาขาเทคโนโลยีมัลติมีเดีย</h4>
@@ -672,14 +605,15 @@
 
 
 
-    <div class="head_section" id="contract">
-        <div>ติดต่อสาขาเทคโนโลยีมัลติมีเดีย</div>
-    </div>
+    <header class="section-head section-head-dark" id="contract">
+        <span class="section-no">04</span>
+        <h2>ติดต่อสาขาเทคโนโลยีมัลติมีเดีย</h2>
+    </header>
 
     <div class="contact-content">
         <div class="contact-section">
             <div class="contact-intro">
-                <h3>ติดต่อเราผ่านช่องทางต่าง ๆ</h3>
+                <h3>ติดต่อเราผ่านช่องทางต่าง&nbsp;ๆ</h3>
                 <p>สอบถามข้อมูลเพิ่มเติมเกี่ยวกับสาขาวิชาเทคโนโลยีมัลติมีเดีย</p>
             </div>
 
@@ -688,7 +622,7 @@
                 <div class="contact-card facebook-card">
                     <div class="contact-icon">
                         <svg viewBox="0 0 24 24" width="32" height="32">
-                            <path fill="#ffffff" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            <path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                         </svg>
                     </div>
                     <div class="contact-info">
@@ -703,7 +637,7 @@
                 <!-- Email Contact -->
                 <div class="contact-card email-card">
                     <div class="contact-icon">
-                        <span class="material-symbols-outlined" style="font-size: 32px;">mail</span>
+                        <span class="material-symbols-outlined">mail</span>
                     </div>
                     <div class="contact-info">
                         <h4>Email</h4>
@@ -794,7 +728,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="images/logo_multimedia_red.png" alt="Multimedia TRU Logo" style="height: 60px;">
+                        <img src="images/logo_multimedia_red.png" alt="Multimedia TRU Logo">
                         <h4>สาขาเทคโนโลยีมัลติมีเดีย</h4>
                         <p>มหาวิทยาลัยราชภัฏเทพสตรี</p>
                     </div>
